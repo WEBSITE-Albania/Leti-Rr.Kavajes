@@ -1,0 +1,455 @@
+/* ==========================================================================
+   LETI Apartments — review & social touchpoint
+   Palette: burgundy #591722 · gold #C5A36D · cream #F5F0E7 · beige #D8C9B6
+   ========================================================================== */
+
+:root {
+  --burgundy: #591722;
+  --burgundy-deep: #3E0E17;
+  --burgundy-soft: #74222F;
+  --gold: #C5A36D;
+  --gold-light: #E3CB9C;
+  --gold-dark: #9E7E4B;
+  --cream: #F5F0E7;
+  --beige: #D8C9B6;
+
+  --serif: "Cormorant Garamond", "Times New Roman", Georgia, serif;
+  --sans: "Jost", "Futura", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  --page-width: 25rem;          /* 400px – narrow, centred column */
+  --gap: clamp(1rem, 2.6vh, 1.6rem);
+  --radius: 14px;
+  --ease: cubic-bezier(.22, .8, .24, 1);
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--sans);
+  color: var(--cream);
+  background-color: var(--burgundy);
+  background-image:
+    radial-gradient(120% 60% at 50% 0%, rgba(140, 48, 62, .55) 0%, rgba(89, 23, 34, 0) 60%),
+    radial-gradient(90% 70% at 50% 110%, rgba(30, 6, 11, .55) 0%, rgba(89, 23, 34, 0) 70%),
+    linear-gradient(180deg, var(--burgundy-soft) 0%, var(--burgundy) 45%, var(--burgundy-deep) 100%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;          /* clips the arch legs at the bottom of the page */
+  position: relative;
+  isolation: isolate;
+}
+
+/* Fine plaster-like grain for depth */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .09;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Arched doorway line drawing framing the composition.
+   It is wider than the content column and anchored to the top of the
+   brand block, so the logo, text and buttons always sit inside it. */
+.backdrop {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: -2;
+  height: auto;
+  transform: translateX(-50%);
+  color: var(--gold);
+  opacity: .22;
+  pointer-events: none;
+}
+
+/* Phones: the arch runs close to the screen edges */
+.backdrop--sm { width: calc(100vw - 4px); }
+.backdrop--lg { display: none; width: 660px; }
+
+@media (min-width: 42.5rem) {
+  .backdrop--sm { display: none; }
+  .backdrop--lg { display: block; }
+}
+
+/* --------------------------------------------------------------------------
+   Layout
+   -------------------------------------------------------------------------- */
+.page {
+  flex: 1;
+  width: 100%;
+  max-width: calc(var(--page-width) + 3rem);
+  margin: 0 auto;
+  padding: clamp(.5rem, 2vh, 1.25rem) 1.5rem 0;
+  /* extra space below on taller screens lifts the centred composition slightly */
+  padding-bottom: clamp(0px, 10vh - 4rem, 4rem);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: var(--gap);
+}
+
+/* --------------------------------------------------------------------------
+   Brand
+   -------------------------------------------------------------------------- */
+.brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  /* room for the arch head above the logo (scales with the phone arch) */
+  padding-top: calc((100vw - 4px) * .26);
+}
+
+@media (min-width: 42.5rem) {
+  .brand { padding-top: 10.5rem; }
+}
+
+.brand__logo {
+  margin: 0;
+  width: clamp(10.25rem, 50vw, 12.5rem);
+  line-height: 0;
+  filter: drop-shadow(0 6px 14px rgba(20, 3, 7, .45));
+}
+
+.brand__logo svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.brand__rule {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  width: clamp(9rem, 46vw, 11.5rem);
+  margin: clamp(.8rem, 2vh, 1.1rem) 0 clamp(.55rem, 1.4vh, .75rem);
+}
+
+.brand__rule span {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(197, 163, 109, 0), var(--gold));
+}
+
+.brand__rule span:last-child {
+  background: linear-gradient(90deg, var(--gold), rgba(197, 163, 109, 0));
+}
+
+.brand__rule i {
+  width: 6px;
+  height: 6px;
+  background: var(--gold);
+  transform: rotate(45deg);
+}
+
+.brand__tagline {
+  margin: 0;
+  font-size: .72rem;
+  font-weight: 500;
+  letter-spacing: .26em;
+  text-transform: uppercase;
+  color: var(--beige);
+  /* compensate trailing letter-spacing so the line is optically centred */
+  padding-left: .26em;
+}
+
+.brand__tagline span { color: var(--gold); }
+
+/* --------------------------------------------------------------------------
+   Review card — cream panel with an arched head, like a doorway
+   -------------------------------------------------------------------------- */
+.review {
+  --arch: 4.25rem;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: calc(var(--arch) * .62) 1.4rem 1.5rem;
+  color: var(--burgundy);
+  background:
+    radial-gradient(80% 50% at 50% 0%, #FFFDF8 0%, rgba(255, 253, 248, 0) 70%),
+    linear-gradient(180deg, var(--cream) 0%, #EEE5D7 100%);
+  border-radius: 50% 50% var(--radius) var(--radius) / var(--arch) var(--arch) var(--radius) var(--radius);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, .6) inset,
+    0 22px 45px -18px rgba(18, 3, 6, .75),
+    0 8px 18px -10px rgba(18, 3, 6, .5);
+}
+
+/* Inset gold line following the arch */
+.review::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(197, 163, 109, .7);
+  border-radius: 50% 50% calc(var(--radius) - 6px) calc(var(--radius) - 6px) / calc(var(--arch) - 7px) calc(var(--arch) - 7px) calc(var(--radius) - 6px) calc(var(--radius) - 6px);
+  pointer-events: none;
+}
+
+/* Keystone at the top of the arch */
+.review::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  background: var(--gold);
+  transform: translateX(-50%) rotate(45deg);
+  box-shadow: 0 0 0 3px var(--cream);
+}
+
+.review__stars {
+  display: flex;
+  gap: .4rem;
+  color: var(--gold);
+}
+
+.review__stars svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  fill: currentColor;
+  animation: star-in .6s var(--ease) both;
+}
+
+.review__stars svg:nth-child(1) { animation-delay: .55s; }
+.review__stars svg:nth-child(2) { animation-delay: .62s; }
+.review__stars svg:nth-child(3) { animation-delay: .69s; width: 1.2rem; height: 1.2rem; margin-top: -.08rem; }
+.review__stars svg:nth-child(4) { animation-delay: .76s; }
+.review__stars svg:nth-child(5) { animation-delay: .83s; }
+
+.review__title {
+  margin: .55rem 0 1.15rem;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(1.95rem, 8.6vw, 2.3rem);
+  line-height: 1.05;
+  letter-spacing: .005em;
+  color: var(--burgundy);
+}
+
+/* --------------------------------------------------------------------------
+   Buttons
+   -------------------------------------------------------------------------- */
+.btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .7rem;
+  width: 100%;
+  min-height: 3.6rem;
+  padding: .9rem 1.25rem;
+  border-radius: 999px;
+  font-family: var(--sans);
+  font-size: 1.02rem;
+  font-weight: 500;
+  letter-spacing: .02em;
+  text-decoration: none;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition:
+    transform .35s var(--ease),
+    box-shadow .35s var(--ease),
+    background-color .35s var(--ease),
+    border-color .35s var(--ease),
+    color .35s var(--ease);
+}
+
+.btn span { position: relative; z-index: 1; }
+
+.btn__icon {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  width: 1.3rem;
+  height: 1.3rem;
+}
+
+.btn__arrow {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-left: -.15rem;
+  transition: transform .35s var(--ease);
+}
+
+/* Primary — burgundy on cream */
+.btn--primary {
+  color: var(--cream);
+  background: linear-gradient(180deg, #6C1D2A 0%, var(--burgundy) 55%, #4C121C 100%);
+  box-shadow:
+    0 0 0 1px rgba(197, 163, 109, .55) inset,
+    0 10px 22px -10px rgba(89, 23, 34, .85);
+}
+
+.btn--primary .btn__icon { color: var(--gold-light); }
+
+/* Gold light sweep */
+.btn--primary::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -60%;
+  width: 45%;
+  background: linear-gradient(100deg, rgba(227, 203, 156, 0) 0%, rgba(227, 203, 156, .32) 50%, rgba(227, 203, 156, 0) 100%);
+  transform: skewX(-18deg);
+  animation: sweep 6s var(--ease) 2.2s infinite;
+}
+
+/* Secondary — outlined in gold on burgundy */
+.btn--ghost {
+  color: var(--cream);
+  background-color: rgba(245, 240, 231, .03);
+  border: 1px solid rgba(197, 163, 109, .75);
+}
+
+.btn--ghost .btn__icon { color: var(--gold); }
+
+@media (hover: hover) {
+  .btn--primary:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 0 0 1px var(--gold) inset,
+      0 16px 28px -12px rgba(89, 23, 34, .95);
+  }
+  .btn--primary:hover .btn__arrow { transform: translateX(4px); }
+
+  .btn--ghost:hover {
+    transform: translateY(-2px);
+    background-color: rgba(197, 163, 109, .14);
+    border-color: var(--gold-light);
+  }
+}
+
+.btn:active {
+  transform: scale(.975);
+  transition-duration: .12s;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 3px;
+}
+
+.review .btn:focus-visible { outline-color: var(--burgundy); }
+
+/* --------------------------------------------------------------------------
+   Location & footer
+   -------------------------------------------------------------------------- */
+.location {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  margin: 0;
+  font-size: .9rem;
+  letter-spacing: .06em;
+  color: var(--beige);
+}
+
+.location svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  color: var(--gold);
+}
+
+.footer {
+  padding: clamp(1.25rem, 3.5vh, 2rem) 1.5rem max(1.1rem, env(safe-area-inset-bottom));
+  text-align: center;
+}
+
+.footer p {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: .72rem;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: .05em;
+  color: rgba(216, 201, 182, .78);
+}
+
+/* --------------------------------------------------------------------------
+   Motion
+   -------------------------------------------------------------------------- */
+.reveal {
+  animation: rise .9s var(--ease) both;
+  animation-delay: var(--d, 0s);
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes star-in {
+  from { opacity: 0; transform: scale(.4) rotate(-20deg); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes sweep {
+  0%   { left: -60%; }
+  28%  { left: 120%; }
+  100% { left: 120%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .review__stars svg,
+  .btn--primary::before { animation: none; }
+  .btn--primary::before { display: none; }
+  .logo-sheen { display: none; }
+  .btn,
+  .btn__arrow { transition: none; }
+}
+
+/* --------------------------------------------------------------------------
+   Short screens (small phones, landscape) — tighten so everything fits
+   -------------------------------------------------------------------------- */
+@media (max-height: 700px) {
+  :root { --gap: .9rem; }
+  .page { padding-top: .5rem; }
+  .brand__logo { width: 10rem; }
+  .review { --arch: 3.6rem; padding-bottom: 1.25rem; }
+  .review__title { margin: .4rem 0 .9rem; font-size: 1.85rem; }
+  .btn { min-height: 3.35rem; }
+  .footer { padding-top: 1rem; }
+}
+
+/* Narrow phones — slightly slimmer inner padding so button text stays on one line
+   inside the arch */
+@media (max-width: 23.75rem) {
+  .review { padding-left: 1.15rem; padding-right: 1.15rem; }
+  .btn { padding-left: 1rem; padding-right: 1rem; }
+}
+
+/* Larger screens — keep the narrow column, add a touch more air */
+@media (min-width: 48rem) {
+  .brand__logo { width: 13.5rem; }
+  .review { padding-left: 2rem; padding-right: 2rem; }
+  .backdrop { opacity: .2; }
+}
